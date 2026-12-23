@@ -17,24 +17,7 @@ meat.clust <- function(fm, cluster){
 }
 
 clust.robust <- function(fm, cluster){
-    C <- cluster
-    N <- length(cluster)
-    M <- length(unique(C))
-    K <- fm$rank
-
-    ## degress of freedom adjustment
-    dfa <- (M / (M-1))*((N-1)/(N-K))
-
-    # within cluster and between cluster sums
-    u.clust  <- apply(sandwich::estfun(fm),2, function(x) tapply(x, cluster, sum))
-    # meat matrix calculation with degrees of freedom adjustment
-    meat <- dfa*(crossprod(u.clust))
-
-    # bread calculation
-    bread <- vcov(fm)
-
-    # cluster robust vcov matrox
-    V.cl <- bread %*% meat %*% bread
-
-    return(V.cl)
+    # Match the dispersion used by estfun() and undo bread()'s sample-size scaling.
+    bread <- sandwich::bread(fm) / stats::nobs(fm)
+    bread %*% meat.clust(fm, cluster) %*% bread
 }
