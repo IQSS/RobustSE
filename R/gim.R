@@ -46,6 +46,8 @@ GIM <- function(out, full=TRUE, B, B2, cluster = NA, time = NA){
              call. = FALSE)
     }
 
+    if (is.factor(cluster)) cluster <- droplevels(cluster)
+
     if(full==TRUE){
         if(family(out)$family == 'gaussian')
         {
