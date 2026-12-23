@@ -18,6 +18,6 @@ meat.clust <- function(fm, cluster){
 
 clust.robust <- function(fm, cluster){
     # Match the dispersion used by estfun() and undo bread()'s sample-size scaling.
-    bread <- sandwich::bread(fm) / length(cluster)
+    bread <- sandwich::bread(fm) / stats::nobs(fm)
     bread %*% meat.clust(fm, cluster) %*% bread
 }
